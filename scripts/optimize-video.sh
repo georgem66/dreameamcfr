@@ -4,7 +4,7 @@
 # Original MP4 stays in place as a fallback for browsers/crawlers that don't speak HLS.
 set -euo pipefail
 
-ROOT="/Users/andilemushwana/Desktop/bubbly"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$ROOT/public/podcast/episode-1.mp4"
 OUT="$ROOT/public/podcast/episode-1"
 

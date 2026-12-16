@@ -1,10 +1,24 @@
-"""Optimize the blog PDF for web delivery (v2 — uses get_images() to find nested ones)."""
+"""Optimize a blog PDF for web delivery (v2 — uses get_images() to find nested ones).
+
+Requires: pip install pikepdf Pillow pillow-heif? (Pillow + pikepdf are enough)
+
+Usage:
+    python3 scripts/optimize-pdf.py <input.pdf> <output.pdf>
+    npm run optimize:pdf -- /path/to/source.pdf public/blog/meet-the-team-playlist.pdf
+"""
+import argparse
+import io
+import os
+
 import pikepdf
 from PIL import Image
-import io, os, sys
 
-src = '/Users/andilemushwana/Downloads/Blog 2.pdf'
-dst = '/Users/andilemushwana/Desktop/bubbly/public/blog/meet-the-team-playlist.pdf'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("src", help="source PDF path")
+parser.add_argument("dst", help="optimized output PDF path")
+args = parser.parse_args()
+src = args.src
+dst = args.dst
 
 MAX_DIM = 1600
 JPEG_QUALITY = 70
@@ -67,6 +81,8 @@ def reencode_image(pdf, xobj, name="?"):
     return 0
 
 
+orig = os.path.getsize(src)
+
 with pikepdf.open(src, allow_overwriting_input=True) as pdf:
     saved = 0
     count = 0
@@ -87,7 +103,6 @@ with pikepdf.open(src, allow_overwriting_input=True) as pdf:
              normalize_content=False,
              object_stream_mode=pikepdf.ObjectStreamMode.generate)
 
-orig = os.path.getsize(src)
 new = os.path.getsize(dst)
 pct = (orig - new) * 100 // orig
 print(f"\nOriginal:  {orig:>10,} ({orig/1024/1024:.2f} MB)")

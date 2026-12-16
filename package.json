@@ -1,15 +1,16 @@
 {
-  "name": "bubbly",
+  "name": "tut-colour-fun-run",
   "version": "0.1.0",
   "private": true,
+  "description": "TUT Colour Fun Run 2026 event website — Next.js static export with countdown, HLS podcast player, blog and registration.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "lint": "eslint",
     "optimize:images": "node scripts/optimize-images.mjs",
     "optimize:pdf": "python3 scripts/optimize-pdf.py",
-    "optimize:video": "bash scripts/optimize-video.sh"
+    "optimize:video": "bash scripts/optimize-video.sh",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "hls.js": "^1.5.20",
@@ -28,5 +29,8 @@
     "sharp": "^0.35.1",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

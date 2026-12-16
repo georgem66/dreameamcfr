@@ -13,7 +13,7 @@ fi
 
 # Ghostscript: recompress images at /screen (72dpi), color JPEG q=70, monochrome CCITT.
 # Drops file size dramatically while keeping on-screen quality.
-TMP=$(mktemp -t bubbly-pdf).pdf
+TMP=$(mktemp -t tut-funrun-pdf).pdf
 gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 \
    -dPDFSETTINGS=/screen \
    -dNOPAUSE -dBATCH -dQUIET \
